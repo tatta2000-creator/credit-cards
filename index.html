@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Т-Банк и пять конкурентов — кредитные карты</title>
+  <style>:root {
+  color-scheme: light;
+  --navy:#102345; --ink:#172e50; --muted:#52647b; --paper:#f3f7fc; --rule:#d6e0ec;
+  --gold:#ffcd64; --teal:#007c77; --alert:#a6483c; --white:#fff;
+  font-family:'Segoe UI',Arial,sans-serif; font-size:16px; line-height:1.55; color:var(--ink);
+  background:white; font-variant-numeric:tabular-nums;
+}
+* { box-sizing:border-box; }
+body { margin:0; }
+[hidden] { display:none !important; }
+a { color:var(--teal); text-underline-offset:.2em; }
+a:hover { color:#05534f; }
+button, select { font:inherit; }
+:focus-visible { outline:3px solid #126d9e; outline-offset:3px; }
+fieldset { min-width:0; }
+.frame { width:min(1224px,calc(100% - 80px)); margin-inline:auto; }
+.sr-only,.skip:not(:focus) { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+.skip:focus { position:absolute; z-index:5; left:12px; top:12px; padding:8px 12px; background:white; }
+.top { border-bottom:1px solid var(--rule); }
+.masthead,.footer .frame { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:66px; }
+.wordmark { font-weight:750; color:var(--navy); text-decoration:none; }
+.wordmark span { margin-inline:.22em; color:#638097; }
+nav { display:flex; flex-wrap:wrap; gap:.3rem 1.5rem; }
+nav a,.footer a { color:var(--ink); font-size:.9rem; text-decoration:none; }
+nav a:hover,.footer a:hover { text-decoration:underline; }
+.hero { background:var(--navy); color:#fff; }
+.hero-grid { display:grid; grid-template-columns: minmax(0,1.34fr) minmax(0,1fr); gap:clamp(34px,6vw,104px); align-items:center; min-height:390px; padding-block:56px; }
+.hero-meta { margin:0 0 16px; color:var(--gold); font-weight:650; font-size:.89rem; }
+h1,h2,h3,p { margin-top:0; }
+h1,h2 { font-family:Arial,'Segoe UI',sans-serif; letter-spacing:-.032em; }
+h1 { margin-bottom:16px; font-size:clamp(2.6rem,5.75vw,5.1rem); line-height:.98; }
+.hero-lead { color:#d5e2f5; font-size:clamp(1.05rem,2.1vw,1.35rem); margin-bottom:18px; }
+.hero-recommendation { max-width:540px; margin-bottom:0; padding-left:16px; border-left:3px solid var(--gold); }
+.hero-evidence { border-top:1px solid #68839e; border-bottom:1px solid #68839e; padding:21px 0 14px; }
+.hero-evidence h2 { font-size:1.2rem; margin-bottom:4px; letter-spacing:0; }
+.hero-evidence p { color:#d0def0; font-size:.87rem; margin-bottom:14px; }
+.splitbars { display:grid; gap:12px; margin-bottom:15px; }
+.splitbar { display:grid; grid-template-columns:105px minmax(0,1fr) 53px; align-items:center; gap:10px; font-size:.89rem; }
+.splitbar b { text-align:right; color:var(--gold); }
+.splitbar-track { position:relative; height:12px; background:#253e5a; }
+.splitbar-track::before { content:''; position:absolute; top:-3px; bottom:-3px; width:1px; left:50%; background:#abc2d7; }
+.splitbar-fill { position:absolute; height:100%; background:var(--gold); }
+.splitbar-fill.negative { background:#90acd1; }
+.hero-foot { margin:0!important; }
+.hero-foot strong { color:white; }
+.section { padding-block:52px; scroll-margin-top:12px; }
+.section-muted { background:var(--paper); border-block:1px solid var(--rule); }
+.section-head { margin:0 0 24px; max-width:790px; }
+.section-head h2 { font-size:clamp(1.8rem,3vw,2.8rem); margin-bottom:7px; line-height:1.08; color:var(--navy); }
+.section-head p { color:var(--muted); margin:0; }
+.findings { border-block:1px solid var(--rule); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.finding { padding:22px 24px 20px 0; }
+.finding+.finding { border-left:1px solid var(--rule); padding-left:24px; }
+.finding h3 { margin-bottom:8px; font-size:1rem; }
+.finding strong { display:block; font-size:clamp(1.7rem,2.7vw,2.5rem); color:var(--teal); letter-spacing:-.03em; line-height:1.12; }
+.finding p { color:var(--muted); margin:8px 0 8px; font-size:.91rem; }
+.finding a { font-size:.83rem; }
+.context-note { margin:18px 0 0; color:var(--muted); max-width:1010px; font-size:.9rem; }
+.context-note strong { color:var(--ink); }
+.explorer { background:white; border:1px solid var(--rule); border-top:4px solid var(--navy); padding:22px; }
+.filters { display:grid; grid-template-columns:1fr .95fr 1.4fr 1fr; gap:12px; }
+label { display:block; font-size:.85rem; font-weight:650; }
+select { display:block; width:100%; min-height:44px; margin-top:4px; padding:7px 10px; border:1px solid #aebed0; border-radius:4px; background:white; color:var(--ink); }
+.bank-filter { border:0; padding:0; margin:17px 0 18px; }
+.bank-filter legend { padding:0; font-size:.85rem; font-weight:650; margin-bottom:7px; }
+#search-banks { display:flex; flex-wrap:wrap; gap:8px; }
+.bank-choice { display:flex; align-items:center; gap:6px; min-height:40px; padding:4px 10px; border:1px solid var(--rule); border-radius:4px; cursor:pointer; }
+.bank-choice:has(:checked) { border-color:#698bb1; background:var(--paper); }
+.bank-choice:has(:disabled) { opacity:.48; cursor:default; }
+.bank-choice input { margin:0; accent-color:var(--navy); }
+.chart-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:10px; border-top:1px solid var(--rule); padding-top:14px; }
+.chart-head h3 { margin:0; font-size:1.16rem; }
+.chart-head span { font-size:.84rem; color:var(--muted); }
+.graph-note { color:var(--muted); font-size:.84rem; margin:5px 0; }
+.legend { list-style:none; margin:11px 0 2px; padding:0; display:flex; flex-wrap:wrap; column-gap:16px; row-gap:6px; font-size:.8rem; }
+.legend li { display:flex; align-items:center; gap:6px; }
+.swatch { display:inline-block; flex:none; height:3px; width:14px; }
+.chart-stage { position:relative; margin:3px 0 0; }
+#trend-chart { display:block; width:100%; height:350px; touch-action:pan-y; }
+.chart-tooltip { position:absolute; pointer-events:none; z-index:2; max-width:min(290px,calc(100% - 12px)); padding:8px 10px; background:#fff; color:var(--ink); border:1px solid #92aac6; border-radius:5px; box-shadow:0 8px 22px #14305322; font-size:.78rem; }
+.chart-tooltip b { display:block; padding-bottom:3px; }
+.chart-tooltip span { display:block; }
+.week-value { color:var(--muted); font-size:.84rem; min-height:1.3em; margin:7px 0 8px; }
+.data-details { border-top:1px solid var(--rule); margin-top:12px; padding-top:10px; }
+summary { cursor:pointer; color:var(--teal); font-weight:650; min-height:30px; }
+.data-details .table-scroll { max-height:430px; }
+.data-details table { margin-top:8px; }
+.yandex-summary { margin-top:32px; }
+.subhead { margin-bottom:12px; }
+.subhead h3 { font-size:1.23rem; margin-bottom:3px; }
+.table-scroll { max-width:100%; overflow:auto; }
+table { border-collapse:collapse; width:100%; background:white; font-size:.9rem; }
+th,td { border-bottom:1px solid var(--rule); padding:10px 12px; text-align:left; vertical-align:top; }
+thead th { background:var(--navy); color:white; }
+tbody tr:nth-child(even) { background:#f7faff; }
+.delta { display:inline-block; font-weight:750; margin-left:.3em; white-space:nowrap; }
+.delta.up { color:var(--teal); } .delta.down { color:var(--alert); }
+.timeline-controls { display:grid; grid-template-columns:minmax(160px,220px) minmax(160px,220px) 1fr; align-items:end; gap:12px; margin:0 0 15px; }
+.timeline-controls p { justify-self:end; margin:0 0 7px; color:var(--muted); font-size:.85rem; }
+.timeline,.strategies { margin:0; padding:0; list-style:none; }
+.timeline li { display:grid; grid-template-columns:143px 166px 1fr; gap:14px; padding:14px 0; border-top:1px solid var(--rule); }
+.timeline li:last-child { border-bottom:1px solid var(--rule); }
+.event-date { font-weight:700; color:var(--navy); }
+.event-bank { padding-left:10px; border-left:3px solid var(--bank-color); font-weight:700; }
+.event-bank small { color:var(--muted); display:block; font-weight:500; }
+.event-copy h3 { margin:0 0 3px; font-size:1.03rem; }
+.event-copy p { margin:0 0 2px; color:var(--muted); font-size:.88rem; }
+.event-copy a,.source-links a { font-size:.81rem; }
+.source-links { display:flex; flex-wrap:wrap; gap:4px 13px; }
+.strategy-section { background:#e9f1fb; }
+.strategies { counter-reset:strategy; border-top:1px solid #b7c8de; }
+.strategy { counter-increment:strategy; display:grid; grid-template-columns:46px minmax(0,1fr) minmax(0,1.15fr) minmax(0,.92fr); gap:16px; padding:15px 0; border-bottom:1px solid #b7c8de; }
+.strategy::before { content:counter(strategy,decimal-leading-zero); font-size:1.25rem; font-weight:750; color:var(--teal); }
+.strategy h3,.strategy p { margin:0; }
+.strategy h3 { font-size:1rem; }
+.strategy p { font-size:.88rem; }
+.priority { color:var(--muted); font-size:.8rem; display:block; margin-top:3px; }
+.measure strong { display:block; font-size:.81rem; }
+.method-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.method-grid h3 { margin-bottom:6px; font-size:1.08rem; }
+.method-grid p { margin-bottom:9px; color:var(--muted); font-size:.9rem; }
+.data-limit { margin:18px 0 0; padding:12px 0 0; border-top:1px solid var(--rule); font-weight:650; }
+.footer { background:var(--paper); border-top:1px solid var(--rule); color:var(--muted); font-size:.85rem; }
+
+@media (max-width:900px) {
+  .frame { width:calc(100% - 48px); }
+  .hero-grid { gap:28px; }
+  .filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .strategy { grid-template-columns:34px minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr); gap:12px; }
+}
+@media (max-width:620px) {
+  .frame { width:calc(100% - 32px); }
+  .masthead { align-items:flex-start; flex-direction:column; gap:4px; padding:9px 0; }
+  nav { gap:0 14px; }
+  nav a { min-height:32px; padding-top:5px; font-size:.83rem; }
+  .hero-grid { grid-template-columns:1fr; min-height:0; padding-block:34px; }
+  .hero-meta { margin-bottom:10px; }
+  .hero-evidence { padding-top:14px; }
+  .section { padding-block:34px; }
+  .section-head { margin-bottom:17px; }
+  .findings { grid-template-columns:1fr; }
+  .finding,.finding+.finding { border-left:0; padding:13px 0; }
+  .finding+.finding { border-top:1px solid var(--rule); }
+  .explorer { padding:12px; }
+  .filters { gap:9px; }
+  select { padding:6px; font-size:.84rem; }
+  .chart-head { flex-direction:column; gap:3px; }
+  #trend-chart { height:290px; }
+  #yandex-summary-table { min-width:550px; }
+  .timeline-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .timeline-controls p { grid-column:1 / -1; margin:0; }
+  .timeline li { grid-template-columns:110px 1fr; gap:5px 7px; }
+  .event-copy { grid-column:1 / -1; }
+  .strategy { grid-template-columns:36px 1fr; gap:4px 9px; }
+  .strategy p { grid-column:2; }
+  .method-grid { grid-template-columns:1fr; gap:18px; }
+  .footer .frame { align-items:flex-start; justify-content:center; flex-direction:column; gap:2px; }
+}
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+@media print {
+  .top,.filters,.bank-filter,.timeline-controls,.footer,.chart-tooltip { display:none!important; }
+  .frame { width:100%; }
+  .hero-grid { min-height:0; padding-block:24px; }
+  .section { padding-block:20px; }
+  .explorer,.strategy,.timeline li { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="top">
+    <div class="frame masthead">
+      <a class="wordmark" href="#content">Кредитные карты <span> / </span> рынок</a>
+      <nav aria-label="Разделы отчёта">
+        <a href="#findings">Выводы</a><a href="#demand">Графики</a><a href="#chronology">Хронология</a><a href="#actions">Стратегии</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero">
+      <div class="frame hero-grid">
+        <div>
+          <p class="hero-meta">Россия · 18.12.2024–18.12.2026</p>
+          <h1>Т-Банк и пять конкурентов</h1>
+          <p class="hero-lead">Кредитные карты, кампании и спрос в поиске</p>
+          <p class="hero-recommendation">Начать с двух тестов по «Платинум»: поисковая страница для обоих названий и бонус за первую покупку.</p>
+        </div>
+        <aside class="hero-evidence" aria-labelledby="hero-evidence-title">
+          <h2 id="hero-evidence-title">Старое и новое имя</h2>
+          <p>Изменение среднего числа запросов о кредитной карте в Яндексе</p>
+          <div class="splitbars" id="headline-bars"></div>
+          <p class="hero-foot">Последняя полная неделя — <strong id="last-pair"></strong></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="frame section" id="findings">
+      <div class="section-head"><h2>Что изменила проверка в Яндексе</h2><p>Google Trends показал динамику интереса. Вордстат уточнил масштаб спроса и дал данные по редким формулировкам.</p></div>
+      <div class="findings" id="finding-grid"></div>
+      <div class="context-note" id="context-note"></div>
+    </section>
+
+    <section class="section section-muted" id="demand">
+      <div class="frame">
+        <div class="section-head"><h2>Поисковый спрос за два года</h2><p>Начало недели в Google — воскресенье, в Яндексе — понедельник. Шкала и единицы зависят от источника.</p></div>
+        <div class="explorer">
+          <div class="filters" aria-label="Настройки графика">
+            <div><label for="search-source">Источник</label><select id="search-source"><option value="yandex">Яндекс Вордстат</option><option value="google">Google Trends</option></select></div>
+            <div><label for="search-kind">Тип запроса</label><select id="search-kind"><option value="card">Кредитные карты</option><option value="brand">Бренды</option></select></div>
+            <div><label for="search-group">Группа запросов</label><select id="search-group"></select></div>
+            <div><label for="search-period">Период</label><select id="search-period"><option value="103">Два года</option><option value="52">Последние 52 недели</option><option value="26">Последние 26 недель</option><option value="13">Последние 13 недель</option></select></div>
+          </div>
+          <fieldset class="bank-filter"><legend>Банки на графике</legend><div id="search-banks"></div></fieldset>
+          <div class="chart-head"><h3 id="graph-title"></h3><span id="graph-range"></span></div>
+          <p id="graph-description" class="graph-note"></p>
+          <ul id="graph-legend" class="legend" aria-label="Легенда"></ul>
+          <div class="chart-stage" id="chart-stage">
+            <canvas tabindex="0" id="trend-chart" role="img" aria-labelledby="graph-title" aria-describedby="graph-description graph-help">Недельные значения доступны в таблице под графиком.</canvas>
+            <div class="chart-tooltip" id="graph-tip" aria-hidden="true" hidden></div>
+          </div>
+          <p class="graph-note" id="graph-help">Наведите на график или коснитесь его, чтобы увидеть значения недели. Для просмотра с клавиатуры используйте стрелки.</p>
+          <div class="week-value" id="week-value" aria-live="polite"></div>
+          <details class="data-details"><summary>Значения по неделям</summary><div class="table-scroll" id="week-table"></div></details>
+        </div>
+        <div class="yandex-summary">
+          <div class="section-head subhead"><h3>Сравнение в Яндекс Вордстате</h3><p>Среднее по первым и последним 51 полным неделям. Каждая формулировка посчитана отдельно.</p></div>
+          <div class="table-scroll"><table id="yandex-summary-table"><caption class="sr-only">Изменение брендовых и продуктовых запросов по шести банкам</caption><thead><tr><th scope="col">Банк</th><th scope="col">Бренд в неделю</th><th scope="col">Кредитная карта в неделю</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame section" id="chronology">
+      <div class="section-head"><h2>Хронология по шести банкам</h2><p>Даты публикаций, старта кампаний и вступления правил в силу указаны рядом с источниками.</p></div>
+      <div class="timeline-controls">
+        <div><label for="event-bank">Банк</label><select id="event-bank"><option value="all">Все банки</option></select></div>
+        <div><label for="event-kind">Тип события</label><select id="event-kind"><option value="all">Все события</option><option>Запуск</option><option>Кампания</option><option>Интеграция</option></select></div>
+        <p id="event-count" aria-live="polite"></p>
+      </div>
+      <ol class="timeline" id="event-list"></ol>
+    </section>
+
+    <section class="section strategy-section" id="actions">
+      <div class="frame">
+        <div class="section-head"><h2>Пять стратегий для Т-Банка</h2><p>Сначала проверить поисковую страницу и партнёрский бонус. Оценивать тесты по заявкам, покупкам и выдачам.</p></div>
+        <ol class="strategies" id="strategy-list"></ol>
+      </div>
+    </section>
+
+    <section class="frame section method" id="method">
+      <div class="section-head"><h2>Методика и источники</h2><p>Индекс интереса, число запросов и модельные оценки переходов отвечают на разные вопросы.</p></div>
+      <div class="method-grid">
+        <div><h3>Google Trends и Вордстат</h3><p>103 полные недели в каждом источнике. Индексы Google сопоставимы внутри одной группы. Пропуски в Google показаны разрывами. Число запросов Вордстата учитывает словоформы. Варианты названий могут пересекаться.</p><p>Изменение рассчитано как среднее последних 51 недель, делённое на среднее первых 51 недель, минус 1. Для пиков сравнивали неделю события с медианой восьми предыдущих недель.</p><div id="method-links" class="source-links"></div></div>
+        <div><h3>Оценки переходов из Google</h3><p>Разовый срез Serpstat по отдельным страницам кредитных карт. Сопоставимой истории переходов по шести банкам нет.</p><div id="traffic-rows" class="table-scroll"></div><p class="graph-note">По страницам Т-Банка, Ozon и WB в срезе нет сопоставимых оценок. Оценки по домену Т-Банка у Serpstat и Semrush существенно разошлись.</p><div id="traffic-links" class="source-links"></div></div>
+      </div>
+      <p class="data-limit">Поисковые ряды отражают спрос на информацию. Эффект кампаний на продажи проверяется по внутренней аналитике банка.</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="frame"><span>Кредитные карты Т-Банка и пяти конкурентов</span><a href="#content">К началу отчёта ↑</a></div></footer>
+  <noscript><p class="frame">Для графиков и фильтров включите JavaScript в браузере.</p></noscript>
+  <script type="application/json" id="report-data">{"banks":[{"id":"t","name":"Т-Банк","color":"#AB6500"},{"id":"alfa","name":"Альфа-Банк","color":"#BC3E4A"},{"id":"vtb","name":"ВТБ","color":"#2465C4"},{"id":"sber","name":"Сбербанк","color":"#1C7C4D"},{"id":"ozon","name":"Ozon Банк","color":"#08768C"},{"id":"wb","name":"WB Банк","color":"#7C45AB"}],"sources":{"google":{"label":"Google Trends через Firecrawl","url":"https://trends.firecrawl.dev/explore?q=Т-Банк,Альфа-Банк,ВТБ,Сбербанк,Озон+Банк&geo=RU&date=2024-12-18+2026-12-18"},"googleMethod":{"label":"Google Trends, шкала и выборка","url":"https://support.google.com/trends/answer/4365533?hl=en"},"yandex":{"label":"Яндекс Вордстат, отчёт «Динамика»","url":"https://wordstat.yandex.ru/"},"yandexMethod":{"label":"Справка Яндекс Вордстата","url":"https://yandex.ru/support2/wordstat/ru/interface/new"},"growth":{"label":"Методика Firecrawl Growth Teardown","url":"https://www.firecrawl.dev/blog/company-growth-analysis-for-ai-agents"},"magnit":{"label":"Правила акции «Магнит Плюс»","url":"https://storage.yandexcloud.net/configurator-images-platform-prod/common-content-web/files/upload/d18838a5ca544528958bf810316a23c3.pdf"},"tJuly":{"label":"Т-Банк, правила «Платинум» за июль и август 2025","url":"https://cdn.tbank.ru/static/documents/promo-free-service-with-the-platinum-card-july-august-2025.pdf"},"tDesign":{"label":"Лимитированные дизайны «Платинум»","url":"https://misterbankir.ru/articles/pro-kreditnye-karty/svetyashayasya-kreditka-platinum-t-bank-dizajn-kart-s-zhivotnymi"},"apple":{"label":"Правила акции с «Золотым Яблоком»","url":"https://promo.epn.bz/certificard/up_/rules.pdf"},"apelsin":{"label":"Правила списания баллов «Апельсина»","url":"https://cdn.myapelsincard.ru/site-upload/93/9b/21603/rules_spisanie_02072025.pdf"},"alfaCash":{"label":"Альфа-Банк, правила кэшбэка по кредитной карте","url":"https://alfabank.servicecdn.ru/site-upload/1f/5e/2366/rules_cashback_fav_categories_credit_card-25092025.pdf"},"alfa150":{"label":"Альфа-Банк, выпуск карты «150 дней»","url":"https://alfabank.ru/news/t/release/alfa-bank-vipustil-kreditnuyu-kartu-150-dnei-bez-protsentov/"},"vtbPost":{"label":"ВТБ и Почта Банк, переход клиентов","url":"https://www.vtb.ru/pochtabank_old/"},"vtbMay":{"label":"Ведомости, завершение присоединения Почта Банка","url":"https://www.vedomosti.ru/finance/news/2026/05/04/1194877-vtb-prisoedinil-bank"},"vtbMillion":{"label":"ВТБ, акция «Карта на миллион»","url":"https://www.vtb.ru/promo/kk-million/"},"sber25":{"label":"Сбер, правила изменения обязательного платежа","url":"https://digital.sber.ru/common/img/uploaded/cards/pravila_akcii_kreditnaya_sberkarta_10_04_25.pdf"},"sberMetal":{"label":"Сбер, металлическая кредитная СберКарта","url":"https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&lang=ru&newsID=6658afeb-4aad-4c21-a9eb-e20536488070&regionID=23&type=NEWS"},"sberYouth":{"label":"Сбер, дизайны молодёжной кредитной СберКарты","url":"https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&lang=ru&newsID=c4a3d10b-f3af-4ecd-8b51-b2277ce0a5cb&regionID=77&type=NEWS"},"sberFlat":{"label":"Сбер, правила розыгрыша квартиры","url":"https://www.sberbank.ru/common/img/uploaded/cards/docs/pa_rozygrysh_kvartiry.pdf"},"ozonLaunch":{"label":"Ведомости, тест и массовый выпуск кредитки Ozon","url":"https://www.vedomosti.ru/finance/articles/2025/08/01/1128492-ozon-bank-nachal-massovii-vipusk-kreditnih-kart"},"ozonWheel":{"label":"Финансы для Людей, акция «Колесо удачи»","url":"https://privatbankrf.ru/aktsii/akcziya-koleso-udachi-po-kreditke-ozon-banka.html"},"wbCard":{"label":"Прайм, выпуск пластиковых карт WB","url":"https://1prime.ru/20250620/wildberries-858726325.html"},"wbCash":{"label":"WB Банк, релиз WB Кэш","url":"https://wb-bank.ru/ru/news/82"},"tVirtual":{"label":"Т-Банк, виртуальная кредитная карта","url":"https://www.tbank.ru/cards/credit-cards/virtual-credit-card/"},"tBalance":{"label":"Т-Банк, перевод баланса с другой кредитной карты","url":"https://www.tbank.ru/bank/help/credit-cards/tinkoff-platinum/balance-transfer-from-another-bank/what-is-tinkoff-balance-transfer/"},"tIncident":{"label":"ICT-Online, перебои у Т-Банка в сентябре 2026","url":"https://ict-online.ru/news/T-Bank-rabotayet-so-sboyami-kliyenty-zhaluyut-sya-na-nedostupnost-prilozheniya-i-saita-333055"},"vtbIncident":{"label":"РБК, проблемы доступа к сайтам банков 3 августа","url":"https://www.rbc.ru/technology_and_media/03/08/2026/6a70c0239a7947e16e3c1c7d"},"serpstat":{"label":"Serpstat, оценки органического поиска","url":"https://serpstat.com/page/domain-analysis-online/"},"semrush":{"label":"Semrush, оценка трафика tbank.ru","url":"https://www.semrush.com/website/tbank.ru/overview/"}},"events":[{"bank":"t","date":"2025-02-25","kind":"Интеграция","label":"25.02.25","title":"«Платинум» и «Магнит Плюс»","detail":"Покупка по выданной кредитке приносила бонусы «Магнит Плюса».","sources":["magnit"]},{"bank":"t","date":"2025-07-21","kind":"Кампания","label":"21.07.25","title":"Бесплатное обслуживание «Платинум»","detail":"В июле банк также выпустил лимитированную серию светящихся карт.","sources":["tJuly","tDesign"]},{"bank":"t","date":"2025-12-02","kind":"Кампания","label":"02.12.25","title":"Сертификат «Золотого Яблока»","detail":"Партнёрское вознаграждение за оформление кредитки и покупки по ней.","sources":["apple"]},{"bank":"alfa","date":"2025-07-02","kind":"Интеграция","label":"02.07.25","title":"Баллы «Апельсина»","detail":"Правила разрешили зачисление выплаты на счёт кредитной карты.","sources":["apelsin"]},{"bank":"alfa","date":"2025-09-25","kind":"Кампания","label":"25.09.25","title":"Кэшбэк в любимых категориях","detail":"Началось первое окно подключения категорий по кредитной карте.","sources":["alfaCash"]},{"bank":"alfa","date":"2026-08-18","kind":"Запуск","label":"18.08.26","title":"Карта «150 дней без процентов»","detail":"Базовый период 60 дней, продление до 150 дней платное.","sources":["alfa150"]},{"bank":"vtb","date":"2025-02-01","kind":"Интеграция","label":"Фев. 2025 — май 2026","title":"Переход клиентов Почта Банка","detail":"ВТБ постепенно перевёл счета и карты. Юридическое присоединение завершилось в мае 2026 года.","sources":["vtbPost","vtbMay"]},{"bank":"vtb","date":"2026-08-10","kind":"Кампания","label":"10.08.26","title":"«Карта на миллион»","detail":"Розыгрыш за оформление кредитки, покупки и подтверждение в ВТБ Онлайн.","sources":["vtbMillion"]},{"bank":"sber","date":"2025-04-10","kind":"Кампания","label":"10.04.25","title":"Уменьшение обязательного платежа","detail":"Долю основного долга снизили до 2% для отдельных тарифов.","sources":["sber25"]},{"bank":"sber","date":"2026-03-04","kind":"Запуск","label":"04.03.26","title":"Металлическая кредитная СберКарта","detail":"Вариант дизайна для новых и действующих клиентов.","sources":["sberMetal"]},{"bank":"sber","date":"2026-03-20","kind":"Запуск","label":"20.03.26","title":"Дизайны молодёжной кредитки","detail":"Сбер расширил выбор оформления молодёжной кредитной СберКарты.","sources":["sberYouth"]},{"bank":"sber","date":"2026-09-21","kind":"Кампания","label":"21.09.26","title":"Розыгрыш квартиры","detail":"Покупки по кредитной СберКарте учитывались в розыгрыше.","sources":["sberFlat"]},{"bank":"ozon","date":"2025-01-01","kind":"Запуск","label":"I кв. 2025","title":"Тест кредитной Ozon Карты","detail":"Банк начал с ограниченного круга клиентов.","sources":["ozonLaunch"]},{"bank":"ozon","date":"2025-08-01","kind":"Запуск","label":"01.08.25","title":"Массовый выпуск кредитной Ozon Карты","detail":"Виртуальная карта, пластик или подключение лимита к имеющейся карте. Часть бонусов за покупки вне Ozon использовалась на маркетплейсе.","sources":["ozonLaunch"]},{"bank":"ozon","date":"2026-07-24","kind":"Кампания","label":"24.07.26","title":"«Колесо удачи»","detail":"Первая покупка вне Ozon давала право на бонус. Дата по отраслевому изданию.","sources":["ozonWheel"]},{"bank":"wb","date":"2025-06-20","kind":"Запуск","label":"Июнь 2025","title":"Дебетовая пластиковая WB Card","detail":"Карта стала основой для подключения кредитного лимита.","sources":["wbCard"]},{"bank":"wb","date":"2026-09-07","kind":"Интеграция","label":"07.09.26","title":"WB Кэш в кошельке Wildberries","detail":"Кредитный лимит до 100 тыс. ₽ к дебетовой карте. Заявка в кошельке или приложении WB Банка.","sources":["wbCash"]}],"strategies":[{"name":"Поиск по двум названиям","action":"Сделать «Т-Банк» основным на странице кредиток. Сохранить «Тинькофф Платинум» в FAQ и поисковых сниппетах продукта.","measure":"Переходы, заявки и выдачи по каждой группе запросов.","priority":"Первый тест"},{"name":"Бонус за первую покупку","action":"Сравнить гарантированный бонус за первую покупку у партнёра с бонусом за любую первую покупку.","measure":"Дополнительные карты с покупкой за 30 дней и стоимость одной такой карты.","priority":"Первый тест"},{"name":"Быстрая первая оплата","action":"После одобрения показывать виртуальную «Платинум» с доступным способом первой оплаты.","measure":"Время до первой покупки и доля клиентов с покупкой за семь дней.","priority":"Приоритет повышен"},{"name":"Перевод долга","action":"Проверить отдельную страницу перевода баланса с расчётом даты погашения и порядком закрытия другой карты.","measure":"Завершённые переводы долга и ранняя просрочка.","priority":"Отдельный тест"},{"name":"Выбор предложения","action":"На сопоставимой аудитории сравнить бесплатное обслуживание, сценарий покупок и лимитированный дизайн.","measure":"Дополнительные активные карты и маржа после бонусов и кредитных потерь.","priority":"Отдельный тест"}],"traffic":[{"bank":"alfa","path":"/get-money/credit-cards/100-days/","monthly":25479},{"bank":"sber","path":"/ru/person/bank_cards/credit_cards/credit_sberkarta","monthly":15643},{"bank":"vtb","path":"/personal/karty/kreditnye/vozmozhnosti","monthly":5063}],"google":{"dates":["2024-12-22","2024-12-29","2025-01-05","2025-01-12","2025-01-19","2025-01-26","2025-02-02","2025-02-09","2025-02-16","2025-02-23","2025-03-02","2025-03-09","2025-03-16","2025-03-23","2025-03-30","2025-04-06","2025-04-13","2025-04-20","2025-04-27","2025-05-04","2025-05-11","2025-05-18","2025-05-25","2025-06-01","2025-06-08","2025-06-15","2025-06-22","2025-06-29","2025-07-06","2025-07-13","2025-07-20","2025-07-27","2025-08-03","2025-08-10","2025-08-17","2025-08-24","2025-08-31","2025-09-07","2025-09-14","2025-09-21","2025-09-28","2025-10-05","2025-10-12","2025-10-19","2025-10-26","2025-11-02","2025-11-09","2025-11-16","2025-11-23","2025-11-30","2025-12-07","2025-12-14","2025-12-21","2025-12-28","2026-01-04","2026-01-11","2026-01-18","2026-01-25","2026-02-01","2026-02-08","2026-02-15","2026-02-22","2026-03-01","2026-03-08","2026-03-15","2026-03-22","2026-03-29","2026-04-05","2026-04-12","2026-04-19","2026-04-26","2026-05-03","2026-05-10","2026-05-17","2026-05-24","2026-05-31","2026-06-07","2026-06-14","2026-06-21","2026-06-28","2026-07-05","2026-07-12","2026-07-19","2026-07-26","2026-08-02","2026-08-09","2026-08-16","2026-08-23","2026-08-30","2026-09-06","2026-09-13","2026-09-20","2026-09-27","2026-10-04","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15","2026-11-22","2026-11-29","2026-12-06"],"groups":[{"id":"brand_main","name":"Бренды пяти банков","kind":"brand","series":[{"id":"brand_main_0","query":"Т-Банк","bank":"t","values":[2,1,1,2,1,2,1,2,2,1,1,2,2,2,2,2,2,2,2,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,2,2,2,2,2,2,2,3,2]},{"id":"brand_main_1","query":"Альфа-Банк","bank":"alfa","values":[2,2,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,2,2,2,2,2,2,1,2,2,2,2,2,2,3,2,2,3,2,3,2,2,2,2,2,4,2,3,2,2,6,3,3,2,2,3,2,2,3,2,2,2,1,2,2,1,2,2,1,2]},{"id":"brand_main_2","query":"ВТБ","bank":"vtb","values":[42,26,30,32,32,33,33,32,32,34,32,32,31,35,31,31,30,28,30,27,31,28,31,29,28,30,30,33,34,32,32,33,31,31,29,32,31,30,32,32,32,31,32,31,32,28,32,33,32,31,32,32,35,38,25,30,30,28,28,28,29,27,31,28,29,31,32,29,33,31,33,31,31,30,37,34,34,32,35,38,35,36,43,42,74,42,32,32,31,28,29,28,30,29,26,24,25,25,25,23,25,25,23]},{"id":"brand_main_3","query":"Сбербанк","bank":"sber","values":[69,58,57,56,56,54,55,57,59,57,60,58,56,57,56,55,56,52,54,53,53,58,54,57,56,57,55,64,60,59,61,65,58,55,59,67,59,54,53,51,53,53,52,52,55,54,56,56,55,56,57,52,57,55,47,51,49,48,49,50,48,49,50,51,46,49,55,59,71,51,54,51,50,52,58,50,60,64,50,49,47,48,61,54,100,68,69,66,53,40,43,39,59,44,56,51,42,40,34,34,48,60,33]},{"id":"brand_main_4","query":"Озон Банк","bank":"ozon","values":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,3,2,3,2,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,3,4,3,3,3,3,3,3,3,3,3,3,3,3,3,4,3,4,3,3,3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4,3,4,4,4,4,4,4,4,4,3,3,3,3,4,4,4,4,7,4,4,4,4,3]}]},{"id":"brand_wb","name":"WB, Т-Банк и Ozon","kind":"brand","series":[{"id":"brand_wb_0","query":"Т-Банк","bank":"t","values":[21,17,19,24,19,23,18,21,22,20,20,24,21,23,23,22,21,22,20,19,19,21,22,23,23,24,25,26,24,26,24,26,24,23,26,27,22,24,23,22,24,22,21,22,27,21,22,22,21,26,27,25,25,24,23,24,24,23,23,21,21,24,28,26,26,27,31,27,32,26,25,26,26,27,27,26,29,28,29,27,28,28,25,25,29,28,29,27,24,25,27,41,37,35,29,30,32,31,28,28,22,35,32]},{"id":"brand_wb_1","query":"Озон Банк","bank":"ozon","values":[31,23,24,27,26,29,31,30,32,32,31,32,33,31,34,31,34,32,34,33,35,38,37,40,35,41,42,43,46,43,43,50,50,50,49,46,48,43,43,43,45,45,43,41,44,41,44,42,45,45,48,44,49,42,36,43,42,45,44,48,46,43,44,41,41,44,44,41,41,42,45,48,47,45,49,53,51,52,50,51,47,48,50,52,50,55,52,48,50,47,44,39,43,48,50,50,48,100,56,51,51,50,44]},{"id":"brand_wb_2","query":"ВБ Банк","bank":"wb","values":[2,1,1,1,1,2,1,2,2,1,2,2,2,1,2,1,1,1,1,1,1,2,1,2,2,2,2,3,3,3,3,4,3,3,3,4,3,3,3,4,3,3,4,3,3,4,4,4,4,4,4,4,6,3,4,4,5,4,4,5,5,5,5,6,5,4,5,5,5,4,6,6,6,5,5,6,5,6,7,6,6,5,8,7,7,7,8,6,5,5,5,5,5,5,6,6,6,5,6,5,5,6,5]},{"id":"brand_wb_3","query":"Вайлдберриз Банк","bank":"wb","values":[1,1,2,1,2,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,1,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,2,2,3,2,1,2,2,1,2,2,2,2,2,2,2,2,2,2,1,1,1,2,2,1,1,1,1,2,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},{"id":"brand_wb_4","query":"WB Банк","bank":"wb","values":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,1,1,1,null,null,null,null,1,1,1,1,1,null,1,null,1,1,0,1,null,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,2,1,1,1,2,1,1]}]},{"id":"card_main","name":"Кредитные карты пяти банков","kind":"card","series":[{"id":"card_main_0","query":"кредитная карта Т-Банк","bank":"t","values":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,16,18,null,20,21,13,14,null,17,18,null,null,24,null,null,null,null,null,null,null,null,15,19,null,16,null,18,20,21,32,13,13,null,25,18]},{"id":"card_main_1","query":"кредитная карта Альфа-Банк","bank":"alfa","values":[null,null,null,null,null,null,15,null,null,null,null,15,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,31,null,null,null,null,19,null,null,null,null,null,null,null,null,null,null,null,14,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,13,null,null,null,null,null,null,null,12,null,null,null,null,null,null,null,null,3]},{"id":"card_main_2","query":"кредитная карта ВТБ","bank":"vtb","values":[70,42,100,63,87,87,79,62,67,62,80,73,84,74,63,57,66,61,62,72,65,74,60,49,57,58,64,77,85,56,58,72,63,63,61,50,61,48,47,43,55,54,48,44,49,42,63,78,77,71,56,59,59,45,45,53,47,54,49,45,68,50,46,45,45,55,50,49,53,56,45,42,60,49,67,61,53,66,66,47,66,61,60,52,50,61,51,57,48,52,70,37,77,59,49,51,58,59,67,52,40,51,50]},{"id":"card_main_3","query":"кредитная карта Сбербанк","bank":"sber","values":[62,45,65,55,73,59,70,70,72,65,64,57,58,64,53,46,48,55,59,59,51,62,47,51,52,52,40,45,39,47,61,48,60,54,55,56,56,49,49,33,44,41,52,32,49,56,49,45,53,52,49,37,40,29,43,45,45,39,38,41,39,32,50,38,29,48,57,26,42,48,81,49,52,43,50,57,38,66,47,52,32,52,47,45,52,49,44,28,35,34,49,38,65,64,45,44,41,40,35,29,23,41,37]},{"id":"card_main_4","query":"кредитная карта Озон","bank":"ozon","values":[17,null,13,null,15,18,12,null,null,null,13,null,25,16,25,20,22,30,29,20,19,30,35,25,35,27,39,45,37,31,39,57,85,62,71,57,49,39,59,40,49,37,40,40,28,57,49,42,40,47,38,50,38,38,40,45,38,43,32,51,51,38,49,42,48,38,37,35,43,41,51,38,27,47,44,50,40,32,25,41,38,38,45,48,46,47,53,62,39,46,48,28,46,39,47,51,48,57,48,39,48,35,41]}]},{"id":"card_wb","name":"Кредитные карты и WB Кэш","kind":"card","series":[{"id":"card_wb_0","query":"кредитная карта Т-Банк","bank":"t","values":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,19,21,null,24,25,15,16,null,20,21,null,null,28,null,null,null,null,null,null,null,null,18,23,null,19,null,21,24,25,38,16,15,null,29,21]},{"id":"card_wb_1","query":"кредитная карта Озон","bank":"ozon","values":[20,null,16,null,17,22,14,null,null,null,16,null,29,19,29,23,25,35,34,23,22,35,41,29,41,32,46,53,43,37,46,67,100,73,83,67,58,46,69,47,57,43,47,47,32,67,57,50,47,55,45,59,44,44,47,53,44,50,37,60,60,44,57,49,56,45,43,41,50,48,60,44,32,55,52,58,47,38,30,48,44,45,53,56,54,55,62,73,46,54,56,32,54,45,55,60,56,66,57,46,56,41,48]},{"id":"card_wb_2","query":"кредитная карта WB","bank":"wb","values":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1]},{"id":"card_wb_3","query":"WB Кэш","bank":"wb","values":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2,4]}]},{"id":"brand_names","name":"Варианты названий Т-Банка и Альфа-Банка","kind":"brand","series":[{"id":"brand_names_0","query":"Т-Банк","bank":"t","values":[5,4,5,6,5,6,4,5,5,5,5,6,5,5,6,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,7,5,6,6,5,6,5,5,5,7,5,5,5,5,6,7,6,6,6,5,6,6,6,6,5,5,6,7,6,6,7,7,6,8,6,6,6,6,7,6,6,7,7,7,6,7,7,6,6,7,7,7,6,6,6,6,10,9,8,7,7,8,8,7,7,5,9,8]},{"id":"brand_names_1","query":"Тинькофф","bank":"t","values":[100,93,91,98,87,90,87,80,77,77,75,77,72,70,74,74,75,78,73,68,71,68,66,69,64,69,67,71,72,69,73,74,70,72,67,66,68,58,60,56,53,54,54,56,53,51,51,53,52,55,51,50,55,49,46,50,45,46,45,42,43,45,45,42,40,42,46,38,41,38,38,37,40,39,39,39,37,40,40,43,42,44,40,37,44,40,40,34,36,33,30,35,36,35,32,31,29,27,24,26,23,30,27]},{"id":"brand_names_2","query":"Альфа Банк","bank":"alfa","values":[67,45,55,62,60,60,58,60,54,60,58,61,58,61,60,58,55,52,55,57,59,62,56,57,54,59,57,64,64,57,63,68,68,64,65,70,65,75,65,61,60,61,60,64,63,56,62,62,62,67,64,61,59,50,43,55,51,52,50,52,50,52,53,52,49,52,53,48,52,47,51,50,51,49,50,49,44,49,46,46,48,48,48,96,80,63,54,53,50,46,44,42,45,45,44,42,45,42,43,38,42,41,42]},{"id":"brand_names_3","query":"Альфабанк","bank":"alfa","values":[3,2,3,3,3,3,3,3,3,3,3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,3,3,4,3,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,3,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,3,3,3,3,3,3,4,3,6,5,5,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3]},{"id":"brand_names_4","query":"Озон Банк","bank":"ozon","values":[7,6,6,6,6,7,8,7,8,8,7,8,8,8,8,8,8,8,8,8,9,9,9,10,8,10,10,10,11,10,10,12,12,12,12,11,12,11,11,10,11,11,10,10,11,10,11,10,11,11,12,11,12,10,9,11,10,11,11,12,11,10,11,10,10,11,11,10,10,10,11,12,11,11,12,13,12,13,12,12,11,12,12,13,12,13,13,12,12,11,11,9,10,12,12,12,12,24,14,12,12,12,11]}]},{"id":"card_names","name":"Варианты запросов о кредитных картах","kind":"card","series":[{"id":"card_names_0","query":"кредитка т банка","bank":"t","values":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,2]},{"id":"card_names_1","query":"кредитная карта тинькофф","bank":"t","values":[58,52,67,54,72,57,58,61,64,54,61,68,66,55,59,53,48,46,49,54,53,63,57,54,50,55,50,57,49,38,67,63,66,80,40,48,53,40,50,44,43,48,44,45,52,40,50,33,58,52,41,48,28,26,33,44,41,42,40,31,43,36,32,27,34,37,35,19,57,56,58,51,65,55,59,51,55,74,61,64,63,100,85,80,82,74,76,60,75,68,63,61,66,76,55,67,72,63,66,63,45,62,58]},{"id":"card_names_2","query":"кредитная карта альфа банка","bank":"alfa","values":[null,null,null,null,null,null,null,null,11,null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,12,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,14,null,11,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,16,13,15,null,20,22,13,null,null,null,null,11,13,null,null,19,null,null,null,null,11,null,null,12,null,11,14,null,null,13,11,null,2,9]},{"id":"card_names_3","query":"кредитная карта втб","bank":"vtb","values":[60,36,87,55,75,75,68,54,58,54,69,63,72,64,55,50,57,53,53,62,56,64,52,42,49,50,56,67,74,48,50,62,54,55,52,43,53,41,41,37,47,46,41,38,43,36,54,68,66,62,48,51,51,39,39,46,41,47,43,39,58,43,40,39,39,48,43,43,46,48,39,37,52,42,58,53,46,57,57,41,57,53,52,45,43,52,44,49,41,45,61,32,66,51,42,44,50,51,58,45,34,44,43]},{"id":"card_names_4","query":"кредитная карта сбербанка","bank":"sber","values":[25,13,23,21,26,18,29,22,11,18,20,14,17,20,18,26,19,23,26,17,17,19,22,18,13,26,22,13,null,14,14,null,20,15,13,15,16,17,14,null,11,19,20,16,20,26,18,24,20,22,16,14,15,null,null,24,null,21,16,18,16,null,13,22,14,12,23,12,22,18,13,19,17,23,30,30,22,27,33,26,23,32,25,32,21,20,18,22,21,19,28,21,41,37,23,31,33,25,36,17,13,22,22]}]},{"id":"card_category","name":"Категория, Ozon и WB","kind":"card","series":[{"id":"card_category_0","query":"кредитная карта","bank":"category","values":[47,36,48,42,50,51,47,43,44,44,49,44,50,45,44,41,42,44,49,44,43,45,45,42,41,43,41,45,52,50,59,63,63,64,50,47,48,46,46,41,58,47,46,53,59,59,63,56,58,61,54,47,44,40,45,54,52,58,55,53,59,56,54,48,48,56,63,52,73,66,70,62,100,64,69,74,60,64,62,68,64,59,67,58,58,61,62,60,56,60,63,64,72,69,65,64,63,70,63,58,40,60,68]},{"id":"card_category_1","query":"кредитная карта озон","bank":"ozon","values":[1,null,1,null,1,1,1,null,null,null,1,null,2,1,2,2,2,2,2,2,1,2,3,2,3,2,3,4,3,2,3,4,7,5,6,4,4,3,5,3,4,3,3,3,2,4,4,3,3,4,3,4,3,3,3,4,3,3,2,4,4,3,4,3,4,3,3,3,3,3,4,3,2,4,3,4,3,2,2,3,3,3,4,4,4,4,4,5,3,4,4,2,4,3,4,4,4,4,4,3,4,3,3]},{"id":"card_category_2","query":"кредитка вб","bank":"wb","values":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0]},{"id":"card_category_3","query":"кредитная карта вайлдберриз","bank":"wb","values":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"id":"card_category_4","query":"вб кэш","bank":"wb","values":[null,null,1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2,1,null,null,1,null,1,null,1,null,null,null,0,1]}]},{"id":"brand_sber","name":"Варианты названий Сбера, Ozon и WB","kind":"brand","series":[{"id":"brand_sber_0","query":"Сбер","bank":"sber","values":[13,11,11,11,11,11,11,11,12,11,12,11,11,11,11,11,10,10,10,9,10,10,10,11,11,11,11,12,12,12,12,13,12,13,13,16,14,12,12,13,13,12,12,12,13,14,13,13,13,13,14,13,14,13,12,13,12,13,13,13,13,13,13,12,13,13,14,12,12,12,12,13,11,12,13,13,12,13,13,13,13,14,13,13,20,17,14,14,14,13,19,13,13,12,16,13,15,15,13,13,13,13,14]},{"id":"brand_sber_1","query":"Сбербанк","bank":"sber","values":[69,58,57,56,56,54,55,57,59,57,60,58,56,57,56,55,56,52,54,53,53,58,54,57,56,57,55,64,60,59,61,65,58,55,59,67,59,54,53,51,53,53,52,52,55,54,56,56,55,56,57,52,57,55,47,51,49,48,49,50,48,49,50,51,46,49,55,59,71,51,54,51,50,52,58,50,60,64,50,49,47,48,61,54,100,68,69,66,53,40,43,39,59,44,56,51,42,40,34,34,48,60,33]},{"id":"brand_sber_2","query":"Озон Банк","bank":"ozon","values":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,3,2,3,2,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,3,4,3,3,3,3,3,3,3,3,3,3,3,3,3,4,3,4,3,3,3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4,3,4,4,4,4,4,4,4,4,3,3,3,3,4,4,4,4,7,4,4,4,4,3]},{"id":"brand_sber_3","query":"Ozon Банк","bank":"ozon","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0]},{"id":"brand_sber_4","query":"ВБ Банк","bank":"wb","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}]}],"rawCount":4095},"yandex":{"dates":["2024-12-23","2024-12-30","2025-01-06","2025-01-13","2025-01-20","2025-01-27","2025-02-03","2025-02-10","2025-02-17","2025-02-24","2025-03-03","2025-03-10","2025-03-17","2025-03-24","2025-03-31","2025-04-07","2025-04-14","2025-04-21","2025-04-28","2025-05-05","2025-05-12","2025-05-19","2025-05-26","2025-06-02","2025-06-09","2025-06-16","2025-06-23","2025-06-30","2025-07-07","2025-07-14","2025-07-21","2025-07-28","2025-08-04","2025-08-11","2025-08-18","2025-08-25","2025-09-01","2025-09-08","2025-09-15","2025-09-22","2025-09-29","2025-10-06","2025-10-13","2025-10-20","2025-10-27","2025-11-03","2025-11-10","2025-11-17","2025-11-24","2025-12-01","2025-12-08","2025-12-15","2025-12-22","2025-12-29","2026-01-05","2026-01-12","2026-01-19","2026-01-26","2026-02-02","2026-02-09","2026-02-16","2026-02-23","2026-03-02","2026-03-09","2026-03-16","2026-03-23","2026-03-30","2026-04-06","2026-04-13","2026-04-20","2026-04-27","2026-05-04","2026-05-11","2026-05-18","2026-05-25","2026-06-01","2026-06-08","2026-06-15","2026-06-22","2026-06-29","2026-07-06","2026-07-13","2026-07-20","2026-07-27","2026-08-03","2026-08-10","2026-08-17","2026-08-24","2026-08-31","2026-09-07","2026-09-14","2026-09-21","2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09","2026-11-16","2026-11-23","2026-11-30","2026-12-07"],"series":{"brand_t":{"id":"brand_t","bank":"t","kind":"brand","query":"т банк","values":[708135,534176,664586,754346,709533,736620,761149,750388,707434,718861,704052,737364,713183,700614,740070,745141,701137,742584,633948,592885,680544,664728,671847,687242,678341,808671,796211,798436,787953,783824,781779,790824,759452,766519,762952,801643,765170,797746,873190,814660,841524,805822,819717,835777,869720,772883,828295,833497,863584,893922,862819,824918,797230,640401,599074,749181,725408,784370,838429,767084,744427,755137,743932,844955,925169,941790,960296,883562,1013606,868425,857350,864580,841858,872402,894955,933066,956834,969229,952992,941754,975232,1111331,926868,950624,1091438,1048617,994579,933738,1005221,1000257,1082613,1797903,1755991,1746269,1456873,1456274,1364454,1275373,1346406,1447524,1576969,1665780,1503547],"first":755990.1568627451,"last":1042772.0980392157,"delta":37.934613112765405,"recent":1498152.0},"brand_legacy":{"id":"brand_legacy","bank":"t","kind":"brand","query":"тинькофф","values":[1789251,1335597,1599832,1801755,1743746,1780218,1696643,1595292,1491284,1458183,1378260,1371134,1320883,1289284,1396836,1445726,1335601,1431454,1300134,1273408,1375958,1292920,1208811,1194411,1142137,1288856,1277359,1258325,1367632,1362819,1404187,1355329,1252696,1255483,1161555,1120862,1070959,1091412,1093260,1041090,1054516,1005713,1045008,1065191,1071144,975258,1108699,1138860,1138904,1072301,1026909,1033999,1016098,852652,839752,949094,873723,911977,891158,834314,798496,776792,786539,824675,848323,892663,882610,801312,856851,774300,792259,819200,858977,866286,868447,861211,807399,845006,808506,819081,795963,839947,730221,753061,804309,783294,742667,710809,733567,708078,708303,956085,966947,959282,765695,835277,772192,732971,770110,834595,900218,906207,817533],"first":1297119.3137254901,"last":829118.274509804,"delta":-36.08003013011412,"recent":840416.5384615385},"brand_alfa":{"id":"brand_alfa","bank":"alfa","kind":"brand","query":"альфа банк","values":[1644137,755841,1126983,1335896,1368104,1377810,1308694,1350737,1263395,1309432,1223980,1341963,1292012,1404733,1471670,1225149,1151394,1152863,1181711,1161545,1365641,1251216,1243077,1221285,1177180,1359756,1389035,1438183,1377757,1422571,1430704,1473529,1386844,1368948,1346873,1487488,1424999,1757982,1458840,1424870,1491184,1459952,1511509,1521263,1642254,1389998,1510232,1532065,1628489,1710764,1594786,1519528,1447042,1053939,919569,1342935,1284634,1354438,1217911,1224972,1139278,1203089,1195108,1291990,1364014,1398015,1477929,1366109,1395020,1355484,1353354,1304267,1300711,1339907,1451496,1384139,1276303,1373417,1350725,1365472,1353166,1410569,1366480,3037032,2720592,2557651,2262199,2301880,2342548,2248755,2203595,2154735,2187803,2141393,1891926,1951101,2034254,1724062,1865877,2010381,2136933,2188536,1957960],"first":1377398.4901960783,"last":1658445.0,"delta":20.404154048688806,"recent":2034504.3076923077},"brand_vtb":{"id":"brand_vtb","bank":"vtb","kind":"brand","query":"втб","values":[2767904,1426812,1827588,2149448,2142161,2284562,2176937,2248754,2174968,2301186,2052617,2169440,2087055,2287065,2192663,2079127,1876785,1893042,1787410,1593631,1951104,1822338,1918992,1877815,1774978,2097587,2099456,2129541,2083270,1998663,1922453,2022017,1845349,1881687,1814558,1916939,1971402,2084781,2213611,2233011,2243109,2140646,2230885,2247899,2374114,1996939,2300947,2364897,2434343,2407257,2412176,2289085,2356261,2229306,1393946,1976808,1945294,2047648,1923740,1926539,1795025,1773999,1775822,1952760,2091890,2176449,2313440,2141894,2305151,2198601,2104641,1958914,2053612,2055868,2269050,2232072,2334971,2195571,2377025,2502804,2339233,3068022,3215885,3204436,9037678,6661854,5387283,5232713,5305042,5231558,5129097,5229211,5282105,4872257,4009368,4370681,4127538,3718150,4142110,4487645,4678385,4648730,4094990],"first":2084939.5882352942,"last":3252609.254901961,"delta":56.00496404094804,"recent":4522328.230769231},"brand_sber":{"id":"brand_sber","bank":"sber","kind":"brand","query":"сбербанк","values":[5643904,3415846,3924250,4416209,4317458,4353378,4491438,4847097,4336765,4295235,4209698,4313675,4243837,4049637,4309750,4092392,3871641,3845977,3672767,3450259,3884142,3681389,3699319,3849665,3801393,4228101,4188827,4382736,4196400,4201759,4167041,4147105,3913881,4344496,4214502,4430810,4006906,4047280,3996623,3937142,4210645,4070216,4135531,4164163,4525871,3934931,4404402,4352843,4365420,4465315,4674598,4152257,4261770,3474661,3024542,3794614,3708479,3809210,3800185,3960311,3809363,3824550,3905676,4245067,4563122,4865553,5044537,4322841,4593536,4324375,4370074,4494477,4242909,4194546,4214539,4467366,4307946,4329765,4265309,4374862,4296952,4314294,4307763,4449222,7551287,8069853,6722951,6523864,6728797,6275067,6239723,6151291,6613610,6241833,5101052,5550682,5228879,5151386,5587548,5740755,5879589,6239520,5459405],"first":4171071.862745098,"last":4921951.137254902,"delta":18.00206995272504,"recent":5783482.538461538},"brand_sber_short":{"id":"brand_sber_short","bank":"sber","kind":"brand","query":"сбер","values":[1298232,869421,937791,1028986,1032468,1059483,1051039,1125352,1027503,1037977,1022261,1034540,1056952,1031735,1067125,1021184,984126,997266,903056,830906,970873,948610,985518,986425,935845,1094796,1092497,1126870,1073947,1103759,1099668,1141756,1076116,1080279,1071375,1301768,1129628,1115019,1110592,1144710,1185379,1137971,1155702,1179195,1295926,1137677,1296796,1292453,1309591,1324393,1378188,1257540,1240984,993425,867830,1112980,1111765,1152902,1107432,1090157,1025166,1034450,1018598,1106121,1200145,1270217,1335836,1159379,1188005,1155821,1129364,1112124,1130280,1162600,1212206,1233309,1152296,1175586,1189327,1238725,1167638,1190558,1196497,1259434,1587718,1718651,1548271,1600609,1673742,1620809,1639222,1650227,1732179,1696439,1643991,1641024,1580937,1477234,1639367,1703538,1765436,1847675,1615518],"first":1092171.0784313725,"last":1335367.5294117648,"delta":22.26724876561301,"recent":1664060.5384615385},"brand_ozon":{"id":"brand_ozon","bank":"ozon","kind":"brand","query":"озон банк","values":[158272,84356,113132,136241,145588,162631,168294,172826,166244,170713,160794,169204,167491,169635,186231,182568,180349,183059,170929,157885,184633,177824,181931,187384,182592,208588,211616,217866,212599,212827,211916,224148,223370,217815,214368,221849,222406,220621,224436,216506,216353,206058,208606,209916,215068,193544,205745,212776,223144,223589,221347,215291,211142,149164,136639,183794,190721,206738,203194,197799,199297,192042,189931,200201,202431,209681,222586,210479,217025,212900,211071,190441,191449,196019,217126,240112,233705,238269,222113,227872,225708,225113,233172,242696,249748,283300,278637,272975,286113,285922,293574,285355,291127,280856,255694,254468,242152,686399,271424,294665,287359,294817,268720],"first":190546.72549019608,"last":241057.54901960783,"delta":26.508366071087707,"recent":308200.76923076925},"brand_wb":{"id":"brand_wb","bank":"wb","kind":"brand","query":"вб банк","values":[3459,2147,2221,2674,2291,2351,2545,2870,2993,3176,3131,3067,2924,3349,3442,3474,3255,3361,3070,2856,3839,4082,4602,4967,5060,6081,8347,8259,8550,9416,10592,10681,9488,9645,9694,10553,10468,10198,10128,10061,10695,11406,12143,12221,13406,12526,13286,14616,15949,14416,15623,17668,18737,12636,10638,15137,15521,16772,15751,15901,15358,15174,16887,23786,18139,18386,19573,19351,20835,18930,25117,25242,27115,25905,26900,23942,23464,25346,24684,24988,25789,26047,27861,28421,26888,30234,31583,25617,23514,25370,25468,25378,26458,25550,24359,24100,22375,21997,21412,24095,23900,26389,24054],"first":7248.117647058823,"last":22491.647058823528,"delta":210.31018195393528,"recent":24271.923076923078},"brand_wb_full":{"id":"brand_wb_full","bank":"wb","kind":"brand","query":"вайлдберриз банк","values":[7467,4514,4514,5814,5101,5178,5367,5715,5637,5414,5404,5589,5528,6188,7238,6962,6211,5631,4808,4741,6055,6432,7009,6724,6520,7873,9312,8758,8352,8476,9880,9073,8694,8480,8149,8594,9088,9057,9726,9591,10080,10476,11347,11511,12120,10848,11829,13163,13682,12519,13808,14812,15151,8614,7407,11736,12409,13180,11948,11078,10314,10220,10251,9772,10637,10667,10712,9960,10628,10030,10471,9460,9900,10040,11216,10220,9444,9528,9527,9653,9812,9984,10740,11488,10371,10909,10387,8609,8599,8236,8615,8463,8824,8273,7072,7491,7006,6661,6982,7777,7823,8621,7455],"first":8044.058823529412,"last":9693.549019607843,"delta":20.50569534938709,"recent":7774.076923076923},"brand_wb_lat":{"id":"brand_wb_lat","bank":"wb","kind":"brand","query":"wb банк","values":[633,388,458,557,469,499,531,456,677,677,619,588,686,734,849,863,663,674,578,501,862,787,1005,955,994,1237,1961,1981,1957,1912,2275,2398,2082,2042,2201,2248,2375,2247,2150,2204,2399,2976,2980,3086,3169,3035,3248,3794,3977,3685,3703,4226,4380,2985,2463,3546,3917,4326,3895,3446,3644,3850,3576,3737,3877,3824,3884,3704,3986,3783,7517,6885,6997,6093,6920,5508,4302,4335,4407,4753,4069,4372,5077,5007,4196,4874,5236,4143,4018,4960,4771,4900,5211,4583,4112,4259,4295,4140,4511,4683,4581,5378,4826],"first":1647.549019607843,"last":4524.35294117647,"delta":174.61112764058316,"recent":4634.615384615385},"card_t":{"id":"card_t","bank":"t","kind":"card","query":"кредитная карта +т банк","values":[5852,3647,5872,6546,6539,6682,7376,7721,7299,6843,6960,6567,6769,6470,6754,7171,7060,7020,6192,5752,6553,6480,6503,6669,6352,7184,7584,7166,6612,7269,10428,9890,9292,8970,8037,7943,7059,7045,7479,7894,8174,8478,8812,9102,9093,8354,7721,8408,8516,7946,7755,7638,6614,4327,5240,6908,7075,8789,7128,7167,7203,7241,7500,9884,9733,11539,10760,9343,10517,9105,7905,6594,7436,8248,8977,8961,8560,9601,8444,8006,7927,8166,8038,8130,8634,9113,9147,8654,8532,9044,8931,8793,9108,8928,9910,10287,10537,9654,10686,12199,11637,11846,11939],"first":7369.803921568628,"last":8796.960784313726,"delta":19.364923109668485,"recent":10342.692307692309},"card_legacy":{"id":"card_legacy","bank":"t","kind":"card","query":"кредитная карта тинькофф","values":[24883,15364,21090,24005,25974,27824,26131,26043,25323,23533,21852,23525,22125,21243,23086,20552,18216,19976,18545,17295,21822,21355,21201,20812,20663,22683,23471,22281,21442,22538,26422,23857,22366,22525,21110,20536,18285,18370,18502,18179,18128,19254,20372,19654,19740,18702,19038,19052,19437,17896,16845,15409,13709,9209,12243,15007,14811,18569,14003,14344,13929,14009,13884,15983,15751,17227,17124,14661,15881,15174,13077,11561,12985,13264,13958,13383,12387,13652,12310,11825,11982,12468,11975,12121,12243,12578,12321,11869,11146,11509,10824,11135,10649,10667,10985,10757,10358,10299,11163,12469,12206,12088,11379],"first":21237.70588235294,"last":12923.745098039215,"delta":-39.147169804352785,"recent":11152.23076923077},"card_alfa":{"id":"card_alfa","bank":"alfa","kind":"card","query":"кредитная карта альфа банк","values":[23720,14394,21841,23532,23266,24482,22462,23833,22192,21859,19810,21817,21515,20585,22530,19768,17577,18070,16265,16104,21435,19090,18837,17716,16902,20177,20070,20540,28477,32150,32447,30065,26768,21579,19955,20207,18097,20070,18664,18615,18737,18511,19504,18930,20720,19326,18975,20277,22559,20332,20471,19700,16986,10990,14317,18039,18186,22067,16177,15130,15933,15144,14988,16384,23527,25621,25197,24527,26552,22291,19785,15201,15787,16751,18053,17566,15322,16472,16540,16459,14270,14992,16147,17780,16675,17511,20179,21330,21211,17821,18659,17122,16957,18291,18528,17758,18487,15129,16206,19734,21314,22016,18906],"first":21094.607843137255,"last":18176.764705882353,"delta":-13.832175307322292,"recent":18392.846153846152},"card_vtb":{"id":"card_vtb","bank":"vtb","kind":"card","query":"кредитная карта втб","values":[17976,10390,15071,17392,17923,18342,17351,17839,18717,17297,15797,18514,18736,16667,18287,15637,13900,14230,13680,11586,15314,14205,14690,13211,12503,17237,15446,15222,13778,15439,14903,15062,12720,13663,13190,13500,14675,15104,13315,13959,15130,14597,16308,15774,15888,16187,20792,22686,23681,20227,18802,17321,13894,8366,9975,13541,13370,16131,11192,11058,12036,11346,11608,10982,12011,13706,14095,14359,14091,12006,10461,8692,9198,10456,10381,11372,10242,11493,10819,11183,10682,10619,10234,11620,11769,11825,12592,11445,12098,10839,11426,11920,11761,11636,12150,11472,13280,11322,12035,13759,13338,14136,12654],"first":15932.156862745098,"last":11817.176470588236,"delta":-25.82814384522608,"recent":12376.076923076924},"card_sber":{"id":"card_sber","bank":"sber","kind":"card","query":"кредитная карта сбербанк","values":[43608,27606,36846,40712,41047,48528,44370,45636,41346,46064,38525,42412,40230,42128,48661,38611,33956,37114,38347,31642,36505,34072,39860,35503,32337,36479,38769,40544,33134,33684,33570,37767,33159,33266,30651,34034,33619,31484,31582,33915,38976,34933,36010,36030,43612,34990,35978,35984,45932,39655,38929,33508,30220,22606,25317,30862,31276,45562,32199,29607,36743,35233,32144,30395,30545,41923,48117,35275,36727,33678,36319,26288,27417,27637,33213,33551,28222,29087,28891,32769,27850,29002,29754,34675,30069,30958,29297,30503,31403,28281,28817,29074,32810,29017,26749,26093,30080,27729,29079,32410,35049,38509,31471],"first":37693.17647058824,"last":31578.470588235294,"delta":-16.222315163924193,"recent":30529.76923076923},"card_ozon":{"id":"card_ozon","bank":"ozon","kind":"card","query":"кредитная карта озон","values":[2946,1912,2600,2631,2909,3265,3605,3575,3502,3398,3020,3444,4397,4782,5097,4740,4505,4808,4914,4435,5403,5931,6343,6999,6658,7437,7099,7495,7750,8320,8535,17096,20709,17916,18045,16044,13195,12343,12435,12345,12100,11775,12450,12882,14135,14723,14755,15919,17070,15616,14404,14403,12935,9382,11550,12727,13448,16145,13434,12652,12284,12316,11653,12803,13087,14056,14290,13238,14674,14566,14349,11394,12610,12451,14325,14744,13276,13903,13832,13197,12491,12547,12681,15614,20131,21126,21266,20630,19329,17969,17586,17333,17193,16595,15962,15472,15327,17929,19496,22522,22993,21870,20013],"first":8792.392156862745,"last":15360.70588235294,"delta":74.70451281410845,"recent":18483.923076923078},"card_wb":{"id":"card_wb","bank":"wb","kind":"card","query":"кредитная карта вайлдберриз","values":[562,305,445,355,429,538,477,542,493,545,544,486,524,535,530,476,451,444,449,412,507,506,588,603,399,442,404,478,401,405,490,540,545,583,558,581,555,529,532,590,636,671,656,682,742,653,766,790,755,790,801,924,729,438,564,565,606,696,587,546,543,539,602,569,565,743,856,616,594,623,680,588,565,547,663,621,660,581,585,555,570,596,492,535,496,496,511,534,467,440,537,606,599,469,385,417,377,413,509,502,545,529,464],"first":543.5294117647059,"last":559.1176470588235,"delta":2.867965367965364,"recent":488.61538461538464},"card_wb_lat":{"id":"card_wb_lat","bank":"wb","kind":"card","query":"кредитная карта wb","values":[48,30,15,21,30,31,15,34,27,40,31,40,35,43,35,20,24,30,32,27,29,15,35,39,35,27,55,41,38,33,43,50,53,50,57,34,33,44,37,43,50,86,54,78,84,59,90,116,114,97,84,105,64,60,80,78,88,101,50,61,65,54,82,51,70,75,91,122,87,77,124,155,131,155,152,115,122,108,153,127,120,117,89,79,102,90,97,80,99,113,170,178,189,133,162,119,113,107,127,147,154,147,153],"first":45.31372549019608,"last":109.47058823529412,"delta":141.58372998701861,"recent":146.07692307692307},"cash_wb":{"id":"cash_wb","bank":"wb","kind":"card","query":"вб кэш","values":[134,91,134,168,166,184,180,216,224,219,211,198,182,221,210,232,193,176,207,196,265,264,405,300,244,263,261,318,302,307,284,365,302,313,275,307,272,277,309,295,239,232,263,231,259,268,263,263,256,260,264,203,268,141,177,204,199,179,205,258,263,247,253,290,247,297,311,325,355,240,287,250,274,334,322,313,372,918,411,440,538,786,709,718,517,889,573,1399,1464,1976,2237,2436,2441,2279,2291,2253,2097,1861,1765,2027,2104,1946,1589],"first":244.47058823529412,"last":887.7450980392157,"delta":263.1296118062239,"recent":2102.0},"cash_wb_lat":{"id":"cash_wb_lat","bank":"wb","kind":"card","query":"wb кэш","values":[20,9,11,17,10,21,22,29,29,20,22,31,16,30,25,32,28,27,13,18,29,26,34,27,32,31,29,24,23,28,30,38,50,21,15,28,25,15,10,33,31,25,36,31,26,48,44,36,30,31,24,28,21,11,27,27,12,31,26,24,22,32,34,18,19,22,21,35,44,26,17,27,20,61,40,34,21,136,78,194,160,387,357,291,171,353,186,585,615,989,964,1009,955,853,912,881,830,762,940,1038,961,897,606],"first":26.274509803921568,"last":329.05882352941177,"delta":1152.3880597014925,"recent":892.9230769230769},"card_category":{"id":"card_category","bank":"category","kind":"card","query":"кредитная карта","values":[317444,198887,280458,310089,316281,339643,332467,342826,336069,335434,313411,363932,331337,315781,346768,299158,277760,295687,276731,265403,321097,288721,297232,283914,263169,305277,309523,318863,300078,312120,308472,318634,306990,297755,280455,284361,270370,271594,269431,279469,311134,314597,313524,299777,314105,281999,288310,307281,327528,301299,290380,273056,230403,155220,200392,252138,253135,317448,235639,225021,241152,234361,222480,235505,255891,319611,304331,282650,288205,271063,256144,209574,217752,227145,245205,252626,222571,237418,227306,226845,209713,212003,214590,230949,225705,229464,231708,231651,229640,218595,223470,223221,237975,233270,236327,239424,249388,249503,265437,314935,309007,315958,301249],"first":302608.3333333333,"last":244713.98039215687,"delta":-19.131777470716205,"recent":261474.15384615384},"brand_check":{"id":"brand_check","bank":"t","kind":"brand","query":"+т банк","values":[708135,534176,664586,754346,709533,736620,761149,750388,707434,718861,704052,737364,713183,700614,740070,745141,701137,742584,633948,592885,680544,664728,671847,687242,678341,808671,796211,798436,787953,783824,781779,790824,759452,766519,762952,801643,765170,797746,873190,814660,841524,805822,819717,835777,869720,772883,828295,833497,863584,893922,862819,824918,797230,640401,599074,749181,725408,784370,838429,767084,744427,755137,743932,844955,925169,941790,960296,883562,1013606,868425,857350,864580,841858,872402,894955,933066,956834,969229,952992,941754,975232,1111331,926868,950624,1091438,1048617,994579,933738,1005221,1000257,1082613,1797903,1755991,1746269,1456873,1456274,1364454,1275373,1346406,1447524,1576969,1665780,1503547],"first":755990.1568627451,"last":1042772.0980392157,"delta":37.934613112765405,"recent":1498152.0},"short_t":{"id":"short_t","bank":"t","kind":"card","query":"кредитка +т банк","values":[1569,1026,1600,1697,1749,1863,1896,2171,2057,1989,2167,2081,2142,2074,2056,2062,1997,2176,2045,1933,2328,2345,2404,2364,2347,2688,2758,2864,2567,2793,3412,3001,3006,3349,3043,2882,2593,2770,2960,2869,2916,3019,3592,3351,3343,3105,3283,3242,3272,3105,3054,2820,2646,1921,2499,3107,2876,3420,3012,3209,3297,3330,3416,4161,4126,5218,4479,3743,4542,3725,3642,3239,3574,3695,3869,3743,3738,5257,3833,3599,3760,4061,4441,4165,4965,5176,5222,4724,4894,5041,4774,4524,4426,4705,5881,5548,5201,4723,5107,5752,5278,4916,4922],"first":2528.921568627451,"last":4178.862745098039,"delta":65.24287652645862,"recent":5058.2307692307695},"short_legacy":{"id":"short_legacy","bank":"t","kind":"card","query":"кредитка тинькофф","values":[5638,3827,5763,6232,6708,7272,6698,6830,6371,6465,5998,6222,6205,6169,6660,6152,5636,5902,5319,4954,5780,5900,6184,5738,6092,6205,6465,6500,6244,6674,6976,6125,5922,6384,5832,5464,4833,5119,5557,5398,5159,5927,6270,5973,5981,5517,5392,5414,5224,5052,4868,4701,4176,2951,3663,4821,4470,5451,4052,4449,4456,4144,4064,4873,4570,5162,4887,4122,4852,4361,3887,3378,3940,3887,4034,4301,4011,4572,4061,4022,3948,4182,3983,3800,3978,4080,3796,3935,3926,4140,4117,3867,3834,3702,4315,4050,3801,3654,4188,4493,4304,4030,3811],"first":5905.686274509804,"last":4148.058823529412,"delta":-29.761612271323745,"recent":4012.769230769231},"platinum_t":{"id":"platinum_t","bank":"t","kind":"card","query":"платинум +т банк","values":[1045,687,1111,1336,1214,1407,1821,1912,1913,1873,2048,1521,1483,1442,1329,1461,1551,1603,1409,1358,1590,1916,1767,1812,1615,1567,1920,2004,1459,1938,3592,2573,2561,2426,2008,2031,1477,1478,1633,1687,1815,2150,2112,2048,1983,1757,1512,1617,1620,1697,1678,1508,1351,893,1189,1489,1534,1807,1412,1444,1345,1411,2371,3065,2146,3113,2724,2014,3052,2639,1860,1576,1697,1959,2613,2779,2304,2364,2165,1951,2113,2075,2175,2338,2421,2322,2597,2454,2606,2647,2582,2636,2492,2453,2528,2720,2620,2287,2702,3022,2852,3053,3134],"first":1736.6078431372548,"last":2256.7843137254904,"delta":29.953594453916253,"recent":2698.5384615384614},"platinum_legacy":{"id":"platinum_legacy","bank":"t","kind":"card","query":"платинум тинькофф","values":[7482,5328,7338,8514,8529,9306,9359,9613,9467,9100,9240,8899,8501,8491,8343,8384,7525,7793,7357,7142,7863,8808,8338,8629,8482,8018,9291,8990,7793,9062,11160,8684,8936,8562,7820,7752,6549,6357,6885,6663,6554,8091,8215,8252,7345,6660,6644,6251,6577,6208,5954,5755,4992,3574,4611,5469,5870,6905,5271,5321,4805,4964,7296,8162,5742,7521,7092,5197,7055,6202,4548,3954,4600,4701,5893,5841,4927,5796,5255,5049,4978,5183,4991,5193,5066,5061,5038,5040,4969,5191,5094,4906,4728,4451,4544,4640,4274,4109,4502,4775,5095,4753,4464],"first":7982.431372549019,"last":5248.196078431372,"delta":-34.25316381072159,"recent":4641.153846153846},"card_sber_short":{"id":"card_sber_short","bank":"sber","kind":"card","query":"кредитная карта сбер","values":[7941,4839,6316,6982,7460,8785,7746,7887,7383,7944,7113,6946,7084,7461,8835,7352,6565,7115,7134,5946,6726,6562,7493,6864,5659,6574,6895,7702,6154,6536,6466,7235,6473,6406,6030,6941,7033,6679,6470,7001,7883,6869,7075,7092,8722,7112,7658,7587,9775,8511,8859,7440,6724,5220,5314,6854,6908,9646,6640,6169,8303,7920,7682,7115,6824,9827,11602,8043,9228,8266,8449,6882,7113,7137,8523,8741,7041,7236,7316,8519,7087,7511,7599,9379,8162,7929,7655,7923,9607,7719,7654,7366,9054,8349,9024,8651,9486,8207,8219,8562,9217,10182,7822],"first":7174.0392156862745,"last":7992.274509803921,"delta":11.405503503919356,"recent":8599.461538461539},"offer_alfa":{"id":"offer_alfa","bank":"alfa","kind":"card","query":"альфа банк 150 дней","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,858,2144,2324,1905,1617,1634,1199,1158,1690,1683,1550,1448,969,771,1463,1638,1640,1454],"first":0.0,"last":532.2549019607843,"delta":null,"recent":1407.4615384615386}},"rawCount":2884},"metrics":{"ozonGoogle":{"date":"2025-08-03","value":85,"median":38.0,"multiple":2.236842105263158},"ozonYandex":{"date":"2025-08-04","value":20709,"median":7622.5,"multiple":2.7168251885864216},"wbYandex":{"date":"2026-09-07","value":1976,"median":752.0,"multiple":2.627659574468085},"tBrandPeak":{"date":"2026-09-21","value":1797903,"median":1002739.0,"multiple":1.792991994925898},"tCardAtPeak":{"date":"2026-09-21","value":8793,"median":8792.5,"multiple":1.0000568666477112},"alfaPeak":2324}}</script>
+  <script>'use strict';
+
+const data = JSON.parse(document.getElementById('report-data').textContent);
+const get = id => document.getElementById(id);
+const bankById = new Map(data.banks.map(bank => [bank.id, bank]));
+const number = new Intl.NumberFormat('ru-RU');
+const decimal = new Intl.NumberFormat('ru-RU', {minimumFractionDigits:1, maximumFractionDigits:1});
+const y = key => data.yandex.series[key];
+const dateLabel = iso => `${iso.slice(8,10)}.${iso.slice(5,7)}.${iso.slice(0,4)}`;
+const endOfWeek = iso => new Date(Date.parse(`${iso}T00:00:00Z`) + 6*86400000).toISOString().slice(0,10);
+const asWeek = iso => number.format(new Date(`${iso}T00:00:00Z`).getUTCDate()) + '.' + iso.slice(5,7);
+const percent = value => `${value >= 0 ? '+' : '−'}${number.format(Math.round(Math.abs(value)))}%`;
+const shortCount = value => value >= 1e6 ? `${decimal.format(value / 1e6)} млн` :
+  value >= 1e3 ? `${decimal.format(value / 1e3)} тыс.` : number.format(Math.round(value));
+const last = row => row.values.at(-1);
+
+function node(tag, value='', cls='') {
+  const element = document.createElement(tag);
+  if (value) element.textContent = value;
+  if (cls) element.className = cls;
+  return element;
+}
+function link(key) {
+  const src = data.sources[key];
+  const element = node('a',src.label);
+  element.href = src.url;
+  element.target = '_blank';
+  element.rel = 'noopener noreferrer';
+  return element;
+}
+function addLinks(owner, keys) { owner.append(...keys.map(link)); }
+
+function overview() {
+  const names = [['Т-Банк',y('card_t').delta],['Тинькофф',y('card_legacy').delta]];
+  for (const [label, delta] of names) {
+    const row = node('div','','splitbar');
+    const track = node('div','','splitbar-track');
+    const fill = node('div','','splitbar-fill' + (delta < 0 ? ' negative' : ''));
+    const width = Math.min(50, Math.abs(delta));
+    fill.style.width = `${width}%`;
+    fill.style.left = `${delta < 0 ? 50-width : 50}%`;
+    track.append(fill);
+    track.setAttribute('aria-hidden','true');
+    row.append(node('span',label),track,node('b',percent(delta)));
+    get('headline-bars').append(row);
+  }
+  get('last-pair').textContent = `${shortCount(last(y('card_t')))} за «Т-Банк» и ${shortCount(last(y('card_legacy')))} за «Тинькофф»`;
+  const ozon = data.metrics.ozonYandex;
+  const wb = data.metrics.wbYandex;
+  const wbPrevious = y('cash_wb').values[data.yandex.dates.indexOf(wb.date)-1];
+  const findings = [
+    ['Имя Т-Банка',`${percent(y('card_t').delta)} и ${percent(y('card_legacy').delta)}`,
+      `Новое название растёт, старое снижается. По «Платинум» за последние 13 недель старый вариант сохраняет преимущество: ${shortCount(y('platinum_legacy').recent)} против ${shortCount(y('platinum_t').recent)} запросов в неделю.`,['yandex']],
+    ['Массовый выпуск Ozon',`В ${decimal.format(ozon.multiple)} раза`,
+      `${number.format(ozon.value)} запросов в первую полную неделю после выпуска. В Google продуктовый индекс был в ${decimal.format(data.metrics.ozonGoogle.multiple)} раза выше своей медианы.`,['ozonLaunch']],
+    ['Интеграция WB Кэш',`${number.format(wb.value)} запросов`,
+      `На неделе запуска против ${number.format(wbPrevious)} неделей ранее. По общей формулировке о кредитке WB сопоставимого сигнала нет.`,['wbCash']],
+  ];
+  for (const [title,value,detail,keys] of findings) {
+    const article = node('article','','finding');
+    article.append(node('h3',title),node('strong',value),node('p',detail));
+    addLinks(article,keys); get('finding-grid').append(article);
+  }
+  const context = get('context-note');
+  context.append(node('strong','Брендовый пик может быть связан с доступом к сервису. '),
+    document.createTextNode('У ВТБ брендовый максимум пришёлся на неделю проблем с доступом из ряда браузеров. У Т-Банка в сентябрьскую пиковую неделю продуктовый запрос остался около своей обычной частоты. '));
+  const links = node('div','','source-links');
+  addLinks(links,['vtbIncident','tIncident']); context.append(links);
+}
+
+const yandexGroups = {
+  card: [
+    {id:'cards',name:'Основные формулировки', keys:['card_t','card_legacy','card_alfa','card_vtb','card_sber','card_ozon','card_wb']},
+    {id:'offers',name:'«Платинум», WB Кэш и другие варианты', keys:['short_t','short_legacy','platinum_t','platinum_legacy','card_sber_short','card_wb_lat','cash_wb','cash_wb_lat','offer_alfa']},
+    {id:'category',name:'Общая категория и банковские запросы', keys:['card_category','card_t','card_legacy','card_alfa','card_vtb','card_sber','card_ozon','card_wb']},
+  ],
+  brand: [
+    {id:'brands',name:'Основные формулировки', keys:['brand_t','brand_legacy','brand_alfa','brand_vtb','brand_sber','brand_ozon','brand_wb']},
+    {id:'aliases',name:'Варианты названий', keys:['brand_t','brand_legacy','brand_sber','brand_sber_short','brand_wb','brand_wb_full','brand_wb_lat']},
+  ],
+};
+const groupOptions = {
+  cards:'Основные', offers:'Варианты кредиток', category:'Категория и банки',
+  brands:'Основные', aliases:'Варианты брендов', brand_main:'Пять брендов',
+  brand_wb:'Т-Банк, Ozon и WB', card_main:'Пять банков', card_wb:'Т-Банк, Ozon и WB',
+  brand_names:'Т-Банк и Альфа', card_names:'Варианты кредиток', card_category:'Категория и банки', brand_sber:'Сбер, Ozon и WB',
+};
+const filter = {source:get('search-source'), kind:get('search-kind'), group:get('search-group'), period:get('search-period')};
+const selection = new Set(data.banks.map(b => b.id));
+const bankInputs = new Map();
+const canvas = get('trend-chart');
+const stage = get('chart-stage');
+const tip = get('graph-tip');
+const context = canvas.getContext('2d');
+let state = {dates:[], series:[], active:null, plot:null};
+
+function descriptors() {
+  return filter.source.value === 'yandex' ? yandexGroups[filter.kind.value] :
+    data.google.groups.filter(gr => gr.kind === filter.kind.value);
+}
+function fillGroups() {
+  const groups = descriptors();
+  filter.group.replaceChildren(...groups.map(gr => {
+    const option = node('option',groupOptions[gr.id]??gr.name); option.value = gr.id; return option;
+  }));
+  filter.group.disabled = groups.length < 2;
+}
+function selectedSeries() {
+  const group = descriptors().find(x => x.id === filter.group.value);
+  const isGoogle = filter.source.value === 'google';
+  const dates = isGoogle ? data.google.dates : data.yandex.dates;
+  const offset = Math.max(0, dates.length - Number(filter.period.value));
+  const series = isGoogle ? group.series : group.keys.map(y);
+  const allowed = new Set(series.map(s => s.bank));
+  bankInputs.forEach((input,id) => { input.disabled = !allowed.has(id); });
+  const seen = new Map();
+  return {isGoogle, group, dates: dates.slice(offset), series:series.filter(s => s.bank === 'category' || selection.has(s.bank)).map(s=>{
+    const i = seen.get(s.bank) ?? 0; seen.set(s.bank,i+1);
+    return {...s, color:s.query.toLowerCase().includes('тинькофф')?'#65738d':bankById.get(s.bank)?.color??'#6e7c91',
+      dash:i%2===1, values:s.values.slice(offset)};
+  })};
+}
+
+function niceStep(maximum) {
+  const approx = maximum / 4;
+  const order = Math.pow(10, Math.floor(Math.log10(Math.max(1,approx))));
+  return ([1,2,2.5,5,10].find(factor => factor * order >= approx) ?? 10) * order;
+}
+function draw() {
+  if (!state.dates.length || !context) return;
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  const pixelRatio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * pixelRatio);
+  canvas.height = Math.round(height * pixelRatio);
+  context.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+  const c = context;
+  const small = width<560;
+  const left = small ? 58 : 78, top = 14, right = width-14, bottom = height-43;
+  state.plot={left,top,right,bottom};
+  const {dates, series, isGoogle, active} = state;
+  const maximum = Math.max(1, ...series.flatMap(s=>s.values.filter(x=>x!==null)));
+  const step = isGoogle ? 25 : niceStep(maximum);
+  const ceiling = isGoogle ? 100 : Math.ceil(maximum / step) * step;
+  const x = i => left + i * (right-left) / Math.max(1,dates.length-1);
+  const lineY = value => bottom - value * (bottom-top)/ceiling;
+  c.font = `${small?11:12}px 'Segoe UI', Arial, sans-serif`;
+  c.textBaseline='middle';
+  c.fillStyle='#52647b'; c.textAlign='right';
+  for(let value=0; value<=ceiling+step/10; value+=step){
+    const py=lineY(value);
+    c.beginPath(); c.moveTo(left,py); c.lineTo(right,py); c.strokeStyle='#dce6f1'; c.lineWidth=1; c.stroke();
+    c.fillText(isGoogle||value<1000 ? number.format(value) : shortCount(value),left-7,py);
+  }
+  const ticks=small?4:6;
+  for(let t=0;t<ticks;t++){
+    const i=Math.round((dates.length-1)*t/(ticks-1));
+    c.textAlign=t===0?'left':t===ticks-1?'right':'center';
+    c.fillText(small?asWeek(dates[i]):dateLabel(dates[i]),x(i),bottom+18);
+  }
+  if(!series.some(s=>s.values.some(v=>v!==null))){
+    c.textAlign='center'; c.fillStyle='#52647b';
+    c.fillText(series.length?'Нет наблюдений в выбранном периоде.':'Выберите банк, чтобы увидеть ряд.',(left+right)/2,(top+bottom)/2);
+    return;
+  }
+  for(const s of series){
+    c.strokeStyle=s.color; c.lineWidth=2; c.lineJoin='round'; c.setLineDash(s.dash?[6,4]:[]);
+    c.beginPath(); let previous=false;
+    for(let i=0;i<dates.length;i++){
+      const value=s.values[i];
+      if(value===null){previous=false; continue;}
+      if(previous) c.lineTo(x(i),lineY(value)); else c.moveTo(x(i),lineY(value));
+      previous=true;
+    }
+    c.stroke(); c.setLineDash([]);
+    c.fillStyle=s.color;
+    for(let i=0;i<dates.length;i++){
+      const value=s.values[i];
+      const isolated=(s.values[i-1]??null)===null&&(s.values[i+1]??null)===null;
+      if(value!==null&&(i===active||isolated)){
+        c.beginPath(); c.arc(x(i),lineY(value),i===active?4:2.5,0,2*Math.PI); c.fill();
+      }
+    }
+  }
+  if(active!==null){
+    c.beginPath(); c.moveTo(x(active),top); c.lineTo(x(active),bottom);
+    c.strokeStyle='#7d93ad'; c.lineWidth=1; c.setLineDash([3,4]); c.stroke(); c.setLineDash([]);
+  }
+}
+
+function table(headers, rows, caption) {
+  const tbl=node('table');
+  tbl.append(node('caption',caption,'sr-only'));
+  const head=node('thead'), headRow=node('tr');
+  headers.forEach(h=>{ const cell=node('th',h); cell.scope='col'; headRow.append(cell); });
+  head.append(headRow); tbl.append(head);
+  const body=node('tbody');
+  for(const row of rows){
+    const line=node('tr');
+    row.forEach((v,i)=>{const cell=node(i?'td':'th',String(v));if(!i)cell.scope='row';line.append(cell);});
+    body.append(line);
+  }
+  tbl.append(body);return tbl;
+}
+function updateGraph() {
+  state={...selectedSeries(), active:null, plot:null};
+  tip.hidden=true; get('week-value').textContent='';
+  get('graph-title').textContent=state.group.name;
+  get('graph-range').textContent=`${dateLabel(state.dates[0])}–${dateLabel(endOfWeek(state.dates.at(-1)))} · ${state.dates.length} нед.`;
+  get('graph-description').textContent=state.isGoogle?
+    'Индекс 0–100 в рамках выбранной группы. Разрывы показывают недели с недостаточным количеством данных.':
+    'Число запросов за неделю, Россия, все устройства. Похожие формулировки могут пересекаться.';
+  get('graph-legend').replaceChildren(...state.series.map(s=>{
+    const item=node('li'), swatch=node('span','','swatch');
+    swatch.style.background=s.dash?`repeating-linear-gradient(90deg,${s.color} 0 5px,transparent 5px 8px)`:s.color;
+    item.append(swatch,document.createTextNode(s.query));
+    return item;
+  }));
+  const weekRows=state.dates.map((date,i)=>[dateLabel(date),...state.series.map(s=>s.values[i]===null?'Нет данных':number.format(s.values[i]))]);
+  get('week-table').replaceChildren(table(['Начало недели',...state.series.map(s=>s.query)],weekRows,'Значения выбранных рядов за каждую неделю'));
+  draw();
+}
+function showWeek(index, point=null) {
+  state.active=Math.max(0,Math.min(index,state.dates.length-1));
+  const observed=state.series.map(s=>`${s.query}: ${s.values[state.active]===null?'нет данных':number.format(s.values[state.active])}`);
+  const iso=state.dates[state.active];
+  const day=`${dateLabel(iso)}–${dateLabel(endOfWeek(iso))}`;
+  get('week-value').textContent=[day,...observed].join(' · ');
+  if(point){
+    tip.replaceChildren(node('b',day),...observed.map(value=>node('span',value)));
+    tip.hidden=false;
+    tip.style.top='12px';
+    tip.style.left=`${Math.max(4,Math.min(point+10,stage.clientWidth-tip.offsetWidth-5))}px`;
+  } else tip.hidden=true;
+  draw();
+}
+function selectedPoint(e) {
+  if(!state.plot) return;
+  const pos=e.clientX-canvas.getBoundingClientRect().left;
+  const ratio=(pos-state.plot.left)/(state.plot.right-state.plot.left);
+  showWeek(Math.round(ratio*(state.dates.length-1)),pos);
+}
+function graphics() {
+  for(const bank of data.banks){
+    const label=node('label','','bank-choice');
+    const check=node('input'); check.type='checkbox'; check.value=bank.id; check.checked=true;
+    check.addEventListener('change',()=>{if(check.checked)selection.add(bank.id);else selection.delete(bank.id);updateGraph();});
+    label.append(check,document.createTextNode(bank.name));
+    get('search-banks').append(label); bankInputs.set(bank.id,check);
+  }
+  for (const el of [filter.source,filter.kind]) el.addEventListener('change',()=>{fillGroups();updateGraph();});
+  for (const el of [filter.group,filter.period]) el.addEventListener('change',updateGraph);
+  canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')selectedPoint(e);});
+  canvas.addEventListener('pointerdown',selectedPoint);
+  canvas.addEventListener('pointerleave',()=>{tip.hidden=true;});
+  canvas.addEventListener('focus',()=>showWeek(state.active??state.dates.length-1));
+  canvas.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const index=state.active??state.dates.length-1;
+    showWeek(e.key==='Home'?0:e.key==='End'?state.dates.length-1:index+(e.key==='ArrowRight'?1:-1));
+  });
+  new ResizeObserver(draw).observe(stage);
+  fillGroups(); updateGraph();
+}
+
+function yandexSummary() {
+  const summaries = [
+    ['Т-Банк','brand_t','card_t'],['Тинькофф (старое имя)','brand_legacy','card_legacy'],
+    ['Альфа-Банк','brand_alfa','card_alfa'],['ВТБ','brand_vtb','card_vtb'],['Сбербанк','brand_sber','card_sber'],
+    ['Сбер (короткое имя)','brand_sber_short','card_sber_short'],['Ozon Банк','brand_ozon','card_ozon'],
+    ['WB Банк','brand_wb','card_wb'],['Категория «кредитная карта»',null,'card_category'],
+  ];
+  const body=get('yandex-summary-table').tBodies[0];
+  summaries.forEach(([label,brand,card])=>{
+    const row=node('tr'), heading=node('th',label); heading.scope='row'; row.append(heading);
+    for(const key of [brand,card]){
+      const cell=node('td');
+      if(key){
+        const s=y(key);
+        cell.append(document.createTextNode(`${shortCount(s.first)} → ${shortCount(s.last)} `),
+          node('span',percent(s.delta),`delta ${s.delta>=0?'up':'down'}`));
+        cell.title=s.query;
+      }else cell.textContent='—';
+      row.append(cell);
+    }
+    body.append(row);
+  });
+}
+
+function chronology() {
+  const bankSelect=get('event-bank'), typeSelect=get('event-kind');
+  for(const bank of data.banks){ const opt=node('option',bank.name); opt.value=bank.id; bankSelect.append(opt); }
+  const events=[...data.events].sort((a,b)=>a.date.localeCompare(b.date));
+  function filterEvents(){
+    const included=events.filter(e=>(bankSelect.value==='all'||e.bank===bankSelect.value)&&(typeSelect.value==='all'||e.kind===typeSelect.value));
+    get('event-count').textContent=`Показано ${included.length} из ${events.length}`;
+    const list=get('event-list');
+    list.replaceChildren();
+    for(const event of included){
+      const bank=bankById.get(event.bank);
+      const item=node('li'), label=node('div',bank.name,'event-bank'), copy=node('div','','event-copy');
+      label.style.setProperty('--bank-color',bank.color); label.append(node('small',event.kind));
+      const dateString=event.label.replace(/^(\d{2}\.\d{2}\.)(25|26)$/, (_,day,year)=>`${day}20${year}`);
+      const dateNode=node('div',dateString,'event-date');
+      const links=node('div','','source-links'); addLinks(links,event.sources);
+      copy.append(node('h3',event.title),node('p',event.detail),links);
+      item.append(dateNode,label,copy); list.append(item);
+    }
+    if(!included.length) list.append(node('li','Для выбранных условий событий нет.'));
+  }
+  bankSelect.addEventListener('change',filterEvents); typeSelect.addEventListener('change',filterEvents);
+  filterEvents();
+}
+
+function recommendations() {
+  data.strategies.forEach((strategy)=>{
+    const item=node('li','','strategy'), title=node('div'), measure=node('p','','measure');
+    title.append(node('h3',strategy.name),node('span',strategy.priority,'priority'));
+    measure.append(node('strong','Что измерить'),document.createTextNode(strategy.measure));
+    item.append(title,node('p',strategy.action),measure);
+    get('strategy-list').append(item);
+  });
+  addLinks(get('method-links'),['growth','google','googleMethod','yandex','yandexMethod']);
+  get('traffic-rows').append(table(['Банк','Переходы в месяц, оценка'],data.traffic.map(row=>[
+    bankById.get(row.bank).name,shortCount(row.monthly)]),'Страницы кредитных карт в выборке Serpstat'));
+  addLinks(get('traffic-links'),['serpstat','semrush']);
+}
+
+overview(); graphics(); yandexSummary(); chronology(); recommendations();
+</script>
+</body>
+</html>
